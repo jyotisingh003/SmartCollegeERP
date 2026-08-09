@@ -1,0 +1,643 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<style>
+    .dashboard-wrapper {
+        padding: 20px 0 40px;
+    }
+
+    .dashboard-header {
+        background: linear-gradient(135deg, #1e3a8a, #2563eb);
+        color: white;
+        border-radius: 20px;
+        padding: 35px;
+        margin-bottom: 30px;
+        box-shadow: 0 8px 25px rgba(30, 58, 138, 0.25);
+    }
+
+    .dashboard-header h1 {
+        font-weight: 700;
+        margin-bottom: 8px;
+    }
+
+    .dashboard-header p {
+        margin-bottom: 0;
+        opacity: 0.9;
+    }
+
+    .stat-card {
+        border: none;
+        border-radius: 18px;
+        padding: 22px;
+        background: white;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+        transition: 0.3s;
+        height: 100%;
+    }
+
+    .stat-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 10px 28px rgba(0, 0, 0, 0.14);
+    }
+
+    .stat-icon {
+        width: 55px;
+        height: 55px;
+        border-radius: 15px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 27px;
+        margin-bottom: 15px;
+    }
+
+    .stat-card h2 {
+        font-weight: 700;
+        margin: 0;
+    }
+
+    .stat-card p {
+        color: #6b7280;
+        margin: 5px 0 0;
+    }
+
+    .section-title {
+        font-weight: 700;
+        margin: 35px 0 20px;
+    }
+
+    .module-card {
+        border: none;
+        border-radius: 18px;
+        background: white;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+        transition: 0.3s;
+        height: 100%;
+        overflow: hidden;
+    }
+
+    .module-card:hover {
+        transform: translateY(-7px);
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.14);
+    }
+
+    .module-top {
+        padding: 22px;
+        color: white;
+    }
+
+    .module-top h4 {
+        font-weight: 700;
+        margin-bottom: 5px;
+    }
+
+    .module-top p {
+        margin: 0;
+        opacity: 0.9;
+    }
+
+    .module-body {
+        padding: 20px;
+    }
+
+    .module-icon {
+        font-size: 38px;
+        margin-bottom: 12px;
+    }
+
+    .module-body .btn {
+        border-radius: 10px;
+        margin-right: 5px;
+        margin-bottom: 5px;
+    }
+
+    .quick-card {
+        border: none;
+        border-radius: 18px;
+        background: white;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+        padding: 25px;
+    }
+
+    .quick-btn {
+        border-radius: 12px;
+        padding: 12px 18px;
+        font-weight: 600;
+        margin: 5px;
+    }
+
+    .chatbot-card {
+        background: linear-gradient(135deg, #111827, #374151);
+        color: white;
+    }
+
+    .chatbot-card p {
+        color: #d1d5db;
+    }
+
+    .chatbot-btn {
+        background: white;
+        color: #111827;
+        border: none;
+        font-weight: 600;
+        border-radius: 10px;
+        padding: 10px 20px;
+    }
+
+    .chatbot-btn:hover {
+        background: #f3f4f6;
+    }
+
+    @media (max-width: 768px) {
+
+        .dashboard-header {
+            padding: 25px;
+        }
+
+        .dashboard-header h1 {
+            font-size: 28px;
+        }
+
+        .module-body .btn {
+            width: 100%;
+            margin-right: 0;
+        }
+    }
+</style>
+
+
+<div class="dashboard-wrapper">
+
+    <!-- ============================= -->
+    <!-- HEADER -->
+    <!-- ============================= -->
+
+    <div class="dashboard-header">
+
+        <h1>
+            Smart College ERP 🎓
+        </h1>
+
+        <p>
+            Welcome to your college management dashboard.
+            Manage everything from one place.
+        </p>
+
+    </div>
+
+
+    <!-- ============================= -->
+    <!-- STATISTICS -->
+    <!-- ============================= -->
+
+    <div class="row g-4">
+
+        <!-- Students -->
+        <div class="col-lg-3 col-md-6">
+
+            <div class="stat-card">
+
+                <div class="stat-icon bg-primary bg-opacity-10">
+                    👨‍🎓
+                </div>
+
+                <h2>Students</h2>
+
+                <p>
+                    Manage student records
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- Teachers -->
+        <div class="col-lg-3 col-md-6">
+
+            <div class="stat-card">
+
+                <div class="stat-icon bg-success bg-opacity-10">
+                    👨‍🏫
+                </div>
+
+                <h2>Teachers</h2>
+
+                <p>
+                    Manage teaching staff
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- Courses -->
+        <div class="col-lg-3 col-md-6">
+
+            <div class="stat-card">
+
+                <div class="stat-icon bg-info bg-opacity-10">
+                    📚
+                </div>
+
+                <h2>Courses</h2>
+
+                <p>
+                    Manage college courses
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- Fees -->
+        <div class="col-lg-3 col-md-6">
+
+            <div class="stat-card">
+
+                <div class="stat-icon bg-warning bg-opacity-10">
+                    💰
+                </div>
+
+                <h2>Fees</h2>
+
+                <p>
+                    Manage student fees
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ============================= -->
+    <!-- MODULES -->
+    <!-- ============================= -->
+
+    <h3 class="section-title">
+        College Management
+    </h3>
+
+
+    <div class="row g-4">
+
+
+        <!-- Students -->
+        <div class="col-lg-4 col-md-6">
+
+            <div class="module-card">
+
+                <div class="module-top bg-primary">
+
+                    <div class="module-icon">
+                        👨‍🎓
+                    </div>
+
+                    <h4>
+                        Students
+                    </h4>
+
+                    <p>
+                        Manage student information
+                    </p>
+
+                </div>
+
+                <div class="module-body">
+
+                    <a href="{% url 'student_list' %}" class="btn btn-primary">
+                        Student List
+                    </a>
+
+                    <a href="{% url 'add_student' %}" class="btn btn-outline-primary">
+                        Add Student
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Teachers -->
+        <div class="col-lg-4 col-md-6">
+
+            <div class="module-card">
+
+                <div class="module-top bg-success">
+
+                    <div class="module-icon">
+                        👨‍🏫
+                    </div>
+
+                    <h4>
+                        Teachers
+                    </h4>
+
+                    <p>
+                        Manage teaching staff
+                    </p>
+
+                </div>
+
+                <div class="module-body">
+
+                    <a href="{% url 'teacher_list' %}" class="btn btn-success">
+                        Teacher List
+                    </a>
+
+                    <a href="{% url 'teacher_add' %}" class="btn btn-outline-success">
+                        Add Teacher
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Departments -->
+        <div class="col-lg-4 col-md-6">
+
+            <div class="module-card">
+
+                <div class="module-top bg-warning">
+
+                    <div class="module-icon">
+                        🏢
+                    </div>
+
+                    <h4>
+                        Departments
+                    </h4>
+
+                    <p>
+                        Manage college departments
+                    </p>
+
+                </div>
+
+                <div class="module-body">
+
+                    <a href="{% url 'department_list' %}" class="btn btn-warning">
+                        Department List
+                    </a>
+
+                    <a href="{% url 'department_add' %}" class="btn btn-outline-warning">
+                        Add Department
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Courses -->
+        <div class="col-lg-4 col-md-6">
+
+            <div class="module-card">
+
+                <div class="module-top bg-info">
+
+                    <div class="module-icon">
+                        📚
+                    </div>
+
+                    <h4>
+                        Courses
+                    </h4>
+
+                    <p>
+                        Manage college courses
+                    </p>
+
+                </div>
+
+                <div class="module-body">
+
+                    <a href="{% url 'course_list' %}" class="btn btn-info">
+                        Course List
+                    </a>
+
+                    <a href="{% url 'course_add' %}" class="btn btn-outline-info">
+                        Add Course
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Fees -->
+        <div class="col-lg-4 col-md-6">
+
+            <div class="module-card">
+
+                <div class="module-top bg-danger">
+
+                    <div class="module-icon">
+                        💰
+                    </div>
+
+                    <h4>
+                        Fees
+                    </h4>
+
+                    <p>
+                        Manage student payments
+                    </p>
+
+                </div>
+
+                <div class="module-body">
+
+                    <a href="{% url 'fees_list' %}" class="btn btn-danger">
+                        Fees List
+                    </a>
+
+                    <a href="{% url 'add_fee' %}" class="btn btn-outline-danger">
+                        Add Fee
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Attendance -->
+        <div class="col-lg-4 col-md-6">
+
+            <div class="module-card">
+
+                <div class="module-top bg-secondary">
+
+                    <div class="module-icon">
+                        📋
+                    </div>
+
+                    <h4>
+                        Attendance
+                    </h4>
+
+                    <p>
+                        Track student attendance
+                    </p>
+
+                </div>
+
+                <div class="module-body">
+
+                    <a href="{% url 'attendance_dashboard' %}" class="btn btn-secondary">
+                        Attendance Dashboard
+                    </a>
+
+                    <a href="{% url 'attendance_add' %}" class="btn btn-outline-secondary">
+                        Mark Attendance
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Results -->
+        <div class="col-lg-4 col-md-6">
+
+            <div class="module-card">
+
+                <div class="module-top bg-dark">
+
+                    <div class="module-icon">
+                        📊
+                    </div>
+
+                    <h4>
+                        Results
+                    </h4>
+
+                    <p>
+                        Manage student results
+                    </p>
+
+                </div>
+
+                <div class="module-body">
+
+                    <a href="{% url 'result_list' %}" class="btn btn-dark">
+                        Result List
+                    </a>
+
+                    <a href="{% url 'add_result' %}" class="btn btn-outline-dark">
+                        Add Result
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- AI Chatbot -->
+        <div class="col-lg-4 col-md-6">
+
+            <div class="module-card chatbot-card">
+
+                <div class="module-top bg-dark">
+
+                    <div class="module-icon">
+                        🤖
+                    </div>
+
+                    <h4>
+                        AI Chatbot
+                    </h4>
+
+                    <p>
+                        Ask questions about your ERP
+                    </p>
+
+                </div>
+
+                <div class="module-body">
+
+                    <a href="{% url 'chatbot' %}" class="chatbot-btn">
+                        Open Chatbot 🤖
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ============================= -->
+    <!-- QUICK ACTIONS -->
+    <!-- ============================= -->
+
+    <h3 class="section-title">
+        Quick Actions ⚡
+    </h3>
+
+    <div class="quick-card text-center">
+
+        <a href="{% url 'add_student' %}" class="btn btn-primary quick-btn">
+            ➕ Add Student
+        </a>
+
+        <a href="{% url 'teacher_add' %}" class="btn btn-success quick-btn">
+            ➕ Add Teacher
+        </a>
+
+        <a href="{% url 'course_add' %}" class="btn btn-info quick-btn">
+            ➕ Add Course
+        </a>
+
+        <a href="{% url 'add_fee' %}" class="btn btn-danger quick-btn">
+            💰 Add Fee
+        </a>
+
+        <a href="{% url 'attendance_add' %}" class="btn btn-secondary quick-btn">
+            📋 Mark Attendance
+        </a>
+
+        <a href="{% url 'add_result' %}" class="btn btn-dark quick-btn">
+            📝 Add Result
+        </a>
+
+    </div>
+
+
+    <!-- ============================= -->
+    <!-- FOOTER -->
+    <!-- ============================= -->
+
+    <div class="text-center text-muted mt-5">
+
+        <small>
+            Smart College ERP • College Management System
+        </small>
+
+    </div>
+
+</div>
+
+{% endblock %}

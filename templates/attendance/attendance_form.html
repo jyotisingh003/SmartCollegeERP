@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Attendance Form</title>
+</head>
+
+<body>
+
+    <h1>
+        Attendance Form
+    </h1>
+
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit">
+            Save
+        </button>
+
+    </form>
+
+
+    <a href="{% url 'attendance_list' %}">
+        Back
+    </a>
+
+
+</body>
+
+</html>

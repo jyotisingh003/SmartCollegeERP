@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>Department List</h1>
+
+<p>
+    <a href="{% url 'department_add' %}">
+        Add Department
+    </a>
+</p>
+
+<table border="1" cellpadding="10" cellspacing="0">
+
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Code</th>
+        <th>Action</th>
+    </tr>
+
+    {% for department in departments %}
+
+    <tr>
+
+        <td>{{ department.id }}</td>
+
+        <td>{{ department.name }}</td>
+
+        <td>{{ department.code }}</td>
+
+        <td>
+            <a href="{% url 'department_edit' department.pk %}">
+                Edit
+            </a>
+
+            |
+
+            <a href="{% url 'department_delete' department.pk %}">
+                Delete
+            </a>
+        </td>
+
+    </tr>
+
+    {% empty %}
+
+    <tr>
+        <td colspan="4">
+            No departments found.
+        </td>
+    </tr>
+
+    {% endfor %}
+
+</table>
+
+{% endblock %}

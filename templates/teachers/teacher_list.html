@@ -1,0 +1,83 @@
+﻿{% extends 'base.html' %}
+
+
+{% block content %}
+
+<h1 class="mb-4">
+    Teacher List
+</h1>
+
+
+<a href="/teachers/add/" class="btn btn-primary mb-3">
+    Add Teacher
+</a>
+
+
+<table class="table table-bordered table-striped">
+
+    <thead class="table-dark">
+
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Subject</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Action</th>
+        </tr>
+
+    </thead>
+
+
+    <tbody>
+
+        {% for teacher in teachers %}
+
+        <tr>
+
+            <td>{{ teacher.id }}</td>
+
+            <td>{{ teacher.name }}</td>
+
+            <td>{{ teacher.subject }}</td>
+
+            <td>{{ teacher.email }}</td>
+
+            <td>{{ teacher.phone }}</td>
+
+
+            <td>
+
+                <a href="{% url 'teacher_edit' teacher.id %}" 
+                   class="btn btn-warning btn-sm">
+                    Edit
+                </a>
+
+
+                <a href="{% url 'teacher_delete' teacher.id %}" 
+                   class="btn btn-danger btn-sm">
+                    Delete
+                </a>
+
+            </td>
+
+        </tr>
+
+
+        {% empty %}
+
+        <tr>
+            <td colspan="6" class="text-center">
+                No Teachers Found
+            </td>
+        </tr>
+
+        {% endfor %}
+
+
+    </tbody>
+
+</table>
+
+
+{% endblock %}

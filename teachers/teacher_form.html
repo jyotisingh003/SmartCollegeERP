@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>
+    {% if teacher %}
+    Edit Teacher
+    {% else %}
+    Add Teacher
+    {% endif %}
+</h1>
+
+<form method="POST">
+
+    {% csrf_token %}
+
+    {{ form.as_p }}
+
+    <button type="submit">
+        Save Teacher
+    </button>
+
+    <a href="{% url 'teacher_list' %}">
+        Cancel
+    </a>
+
+</form>
+
+{% endblock %}

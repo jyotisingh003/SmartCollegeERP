@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Fee List</title>
+</head>
+
+<body>
+
+    <h1>Fee List</h1>
+
+    <p>
+        <a href="{% url 'add_fee' %}">
+            Add New Fee
+        </a>
+    </p>
+
+    <table border="1" cellpadding="10">
+
+        <tr>
+            <th>Roll No</th>
+            <th>Student Name</th>
+            <th>Course</th>
+            <th>Total Fee</th>
+            <th>Paid</th>
+            <th>Due</th>
+            <th>Status</th>
+            <th>Payment Date</th>
+            <th>Actions</th>
+        </tr>
+
+        {% for fee in fees %}
+
+        <tr>
+
+            <td>{{ fee.student.roll_no }}</td>
+
+            <td>{{ fee.student.name }}</td>
+
+            <td>{{ fee.student.course }}</td>
+
+            <td>{{ fee.amount }}</td>
+
+            <td>{{ fee.paid_amount }}</td>
+
+            <td>{{ fee.due_amount }}</td>
+
+            <td>{{ fee.status }}</td>
+
+            <td>{{ fee.payment_date }}</td>
+
+            <td>
+
+                <a href="{% url 'edit_fee' fee.id %}">
+                    Edit
+                </a>
+
+                |
+
+                <a href="{% url 'delete_fee' fee.id %}">
+                    Delete
+                </a>
+
+            </td>
+
+        </tr>
+
+        {% empty %}
+
+        <tr>
+
+            <td colspan="9">
+
+                No Fee Records Found
+
+            </td>
+
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+</body>
+
+</html>

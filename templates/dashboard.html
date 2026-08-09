@@ -1,0 +1,2127 @@
+{% extends "base.html" %}
+
+{% block title %}
+Dashboard | Smart College ERP
+{% endblock %}
+
+{% block content %}
+
+<style>
+    /* =========================
+       DASHBOARD
+    ========================= */
+
+    .dashboard-wrapper {
+        padding: 10px 5px 30px;
+    }
+
+    /* Welcome Banner */
+
+    .welcome-banner {
+        background: linear-gradient(135deg, #0d6efd 0%, #6610f2 100%);
+        border-radius: 22px;
+        padding: 32px;
+        color: white;
+        position: relative;
+        overflow: hidden;
+        box-shadow: 0 10px 30px rgba(13, 110, 253, 0.20);
+        margin-bottom: 28px;
+    }
+
+    .welcome-banner::before {
+        content: "";
+        position: absolute;
+        width: 220px;
+        height: 220px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.08);
+        right: -60px;
+        top: -80px;
+    }
+
+    .welcome-banner::after {
+        content: "";
+        position: absolute;
+        width: 150px;
+        height: 150px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.06);
+        right: 100px;
+        bottom: -90px;
+    }
+
+    .welcome-content {
+        position: relative;
+        z-index: 2;
+    }
+
+    .welcome-title {
+        font-size: 30px;
+        font-weight: 700;
+        margin-bottom: 8px;
+    }
+
+    .welcome-text {
+        font-size: 15px;
+        opacity: 0.9;
+        margin-bottom: 20px;
+    }
+
+    .date-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: rgba(255, 255, 255, 0.15);
+        padding: 9px 15px;
+        border-radius: 10px;
+        font-size: 13px;
+    }
+
+
+    /* =========================
+       STATISTICS
+    ========================= */
+
+    .section-heading {
+        font-size: 20px;
+        font-weight: 700;
+        color: #212529;
+        margin-bottom: 18px;
+    }
+
+    .stat-card {
+        background: white;
+        border: none;
+        border-radius: 18px;
+        padding: 22px;
+        height: 100%;
+        box-shadow: 0 5px 22px rgba(0, 0, 0, 0.06);
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .stat-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.10);
+    }
+
+    .stat-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .stat-icon {
+        width: 55px;
+        height: 55px;
+        border-radius: 15px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 25px;
+    }
+
+    .stat-card-blue .stat-icon {
+        background: #e8f1ff;
+        color: #0d6efd;
+    }
+
+    .stat-card-green .stat-icon {
+        background: #e7f8ef;
+        color: #198754;
+    }
+
+    .stat-card-orange .stat-icon {
+        background: #fff2df;
+        color: #fd7e14;
+    }
+
+    .stat-card-purple .stat-icon {
+        background: #f0e8ff;
+        color: #6f42c1;
+    }
+
+    .stat-label {
+        color: #6c757d;
+        font-size: 14px;
+        margin-top: 18px;
+        margin-bottom: 4px;
+    }
+
+    .stat-number {
+        font-size: 30px;
+        font-weight: 700;
+        color: #212529;
+    }
+
+    .stat-link {
+        font-size: 13px;
+        text-decoration: none;
+        font-weight: 600;
+    }
+
+
+    /* =========================
+       QUICK ACTIONS
+    ========================= */
+
+    .content-card {
+        background: white;
+        border: none;
+        border-radius: 18px;
+        padding: 24px;
+        height: 100%;
+        box-shadow: 0 5px 22px rgba(0, 0, 0, 0.06);
+    }
+
+    .card-heading {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 20px;
+    }
+
+    .card-heading h4 {
+        font-size: 18px;
+        font-weight: 700;
+        margin: 0;
+    }
+
+    .card-heading span {
+        color: #6c757d;
+        font-size: 13px;
+    }
+
+    .quick-action {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 13px;
+        border-radius: 12px;
+        text-decoration: none;
+        color: #212529;
+        margin-bottom: 10px;
+        background: #f8f9fa;
+        transition: all 0.2s ease;
+    }
+
+    .quick-action:hover {
+        background: #eef4ff;
+        transform: translateX(5px);
+        color: #0d6efd;
+    }
+
+    .quick-icon {
+        width: 43px;
+        height: 43px;
+        border-radius: 11px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 19px;
+        flex-shrink: 0;
+    }
+
+    .quick-info strong {
+        display: block;
+        font-size: 14px;
+    }
+
+    .quick-info small {
+        color: #6c757d;
+        font-size: 12px;
+    }
+
+    .quick-arrow {
+        margin-left: auto;
+        color: #adb5bd;
+    }
+
+
+    /* =========================
+       MODULES
+    ========================= */
+
+    .module-card {
+        background: white;
+        border: none;
+        border-radius: 18px;
+        padding: 23px;
+        height: 100%;
+        box-shadow: 0 5px 22px rgba(0, 0, 0, 0.06);
+        transition: all 0.3s ease;
+    }
+
+    .module-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.10);
+    }
+
+    .module-icon {
+        width: 55px;
+        height: 55px;
+        border-radius: 15px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 25px;
+        margin-bottom: 17px;
+    }
+
+    .module-card h5 {
+        font-weight: 700;
+        margin-bottom: 7px;
+    }
+
+    .module-card p {
+        color: #6c757d;
+        font-size: 13px;
+        line-height: 1.6;
+        min-height: 42px;
+    }
+
+    .module-btn {
+        margin-top: 10px;
+        border-radius: 9px;
+        font-size: 13px;
+        font-weight: 600;
+    }
+
+
+    /* =========================
+       SYSTEM STATUS
+    ========================= */
+
+    .status-card {
+        background: white;
+        border: none;
+        border-radius: 18px;
+        padding: 24px;
+        box-shadow: 0 5px 22px rgba(0, 0, 0, 0.06);
+    }
+
+    .status-item {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 12px 0;
+        border-bottom: 1px solid #f0f0f0;
+    }
+
+    .status-item:last-child {
+        border-bottom: none;
+    }
+
+    .status-dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: #198754;
+    }
+
+    .status-item span {
+        font-size: 14px;
+    }
+
+    .status-online {
+        margin-left: auto;
+        color: #198754;
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+
+    /* =========================
+       RESPONSIVE
+    ========================= */
+
+    @media (max-width: 768px) {
+
+        .welcome-title {
+            font-size: 23px;
+        }
+
+        .welcome-banner {
+            padding: 25px;
+        }
+
+    }
+</style>
+
+
+<div class="container-fluid dashboard-wrapper">
+
+
+    <!-- =========================
+         WELCOME
+    ========================= -->
+
+    <div class="welcome-banner">
+
+        <div class="welcome-content">
+
+            <div class="welcome-title">
+                Welcome back, Jyoti Singh 👋
+            </div>
+
+            <div class="welcome-text">
+                Manage your college activities easily from one powerful dashboard.
+            </div>
+
+            <div class="date-badge">
+
+                <i class="bi bi-calendar3"></i>
+
+                Smart College ERP
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================
+         OVERVIEW
+    ========================= -->
+
+    <div class="section-heading">
+        Dashboard Overview
+    </div>
+
+
+    <div class="row g-4 mb-4">
+
+
+        <!-- Students -->
+
+        <div class="col-sm-6 col-xl-3">
+
+            <div class="stat-card stat-card-blue">
+
+                <div class="stat-top">
+
+                    <div class="stat-icon">
+                        <i class="bi bi-people-fill"></i>
+                    </div>
+
+                    <i class="bi bi-three-dots text-muted"></i>
+
+                </div>
+
+                <div class="stat-label">
+                    Total Students
+                </div>
+
+                <div class="stat-number">
+                    {{ student_count|default:"0" }}
+                </div>
+
+                <a href="/students/" class="stat-link text-primary">
+                    View Students →
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- Teachers -->
+
+        <div class="col-sm-6 col-xl-3">
+
+            <div class="stat-card stat-card-green">
+
+                <div class="stat-top">
+
+                    <div class="stat-icon">
+                        <i class="bi bi-person-workspace"></i>
+                    </div>
+
+                    <i class="bi bi-three-dots text-muted"></i>
+
+                </div>
+
+                <div class="stat-label">
+                    Total Teachers
+                </div>
+
+                <div class="stat-number">
+                    {{ teacher_count|default:"0" }}
+                </div>
+
+                <a href="/teachers/" class="stat-link text-success">
+                    View Teachers →
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- Courses -->
+
+        <div class="col-sm-6 col-xl-3">
+
+            <div class="stat-card stat-card-orange">
+
+                <div class="stat-top">
+
+                    <div class="stat-icon">
+                        <i class="bi bi-book-fill"></i>
+                    </div>
+
+                    <i class="bi bi-three-dots text-muted"></i>
+
+                </div>
+
+                <div class="stat-label">
+                    Total Courses
+                </div>
+
+                <div class="stat-number">
+                    {{ course_count|default:"0" }}
+                </div>
+
+                <a href="/courses/" class="stat-link text-warning">
+                    View Courses →
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- Departments -->
+
+        <div class="col-sm-6 col-xl-3">
+
+            <div class="stat-card stat-card-purple">
+
+                <div class="stat-top">
+
+                    <div class="stat-icon">
+                        <i class="bi bi-building"></i>
+                    </div>
+
+                    <i class="bi bi-three-dots text-muted"></i>
+
+                </div>
+
+                <div class="stat-label">
+                    Departments
+                </div>
+
+                <div class="stat-number">
+                    {{ department_count|default:"0" }}
+                </div>
+
+                <a href="/departments/" class="stat-link" style="color:#6f42c1;">
+                    View Departments →
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================
+         QUICK ACTIONS + STATUS
+    ========================= -->
+
+    <div class="row g-4 mb-4">
+
+
+        <!-- Quick Actions -->
+
+        <div class="col-lg-7">
+
+            <div class="content-card">
+
+                <div class="card-heading">
+
+                    <h4>
+                        <i class="bi bi-lightning-charge-fill text-warning"></i>
+                        Quick Actions
+                    </h4>
+
+                    <span>
+                        Frequently used
+                    </span>
+
+                </div>
+
+
+                <a href="/students/" class="quick-action">
+
+                    <div class="quick-icon bg-primary-subtle text-primary">
+                        <i class="bi bi-person-plus-fill"></i>
+                    </div>
+
+                    <div class="quick-info">
+
+                        <strong>
+                            Manage Students
+                        </strong>
+
+                        <small>
+                            Add, edit and view student records
+                        </small>
+
+                    </div>
+
+                    <i class="bi bi-chevron-right quick-arrow"></i>
+
+                </a>
+
+
+                <a href="/teachers/" class="quick-action">
+
+                    <div class="quick-icon bg-success-subtle text-success">
+                        <i class="bi bi-person-plus-fill"></i>
+                    </div>
+
+                    <div class="quick-info">
+
+                        <strong>
+                            Manage Teachers
+                        </strong>
+
+                        <small>
+                            Manage teacher information
+                        </small>
+
+                    </div>
+
+                    <i class="bi bi-chevron-right quick-arrow"></i>
+
+                </a>
+
+
+                <a href="/attendance/" class="quick-action">
+
+                    <div class="quick-icon bg-warning-subtle text-warning">
+                        <i class="bi bi-calendar-check-fill"></i>
+                    </div>
+
+                    <div class="quick-info">
+
+                        <strong>
+                            Attendance
+                        </strong>
+
+                        <small>
+                            Track student attendance
+                        </small>
+
+                    </div>
+
+                    <i class="bi bi-chevron-right quick-arrow"></i>
+
+                </a>
+
+
+                <a href="/fees/" class="quick-action">
+
+                    <div class="quick-icon bg-info-subtle text-info">
+                        <i class="bi bi-cash-stack"></i>
+                    </div>
+
+                    <div class="quick-info">
+
+                        <strong>
+                            Fee Management
+                        </strong>
+
+                        <small>
+                            Manage student fee records
+                        </small>
+
+                    </div>
+
+                    <i class="bi bi-chevron-right quick-arrow"></i>
+
+                </a>
+
+
+                <a href="/results/" class="quick-action mb-0">
+
+                    <div class="quick-icon bg-dark-subtle text-dark">
+                        <i class="bi bi-bar-chart-fill"></i>
+                    </div>
+
+                    <div class="quick-info">
+
+                        <strong>
+                            Results
+                        </strong>
+
+                        <small>
+                            Manage marks and grades
+                        </small>
+
+                    </div>
+
+                    <i class="bi bi-chevron-right quick-arrow"></i>
+
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- System Status -->
+
+        <div class="col-lg-5">
+
+            <div class="status-card">
+
+                <div class="card-heading">
+
+                    <h4>
+                        <i class="bi bi-activity text-success"></i>
+                        System Status
+                    </h4>
+
+                    <span>
+                        Live
+                    </span>
+
+                </div>
+
+
+                <div class="status-item">
+
+                    <div class="status-dot"></div>
+
+                    <span>
+                        Student Management
+                    </span>
+
+                    <div class="status-online">
+                        Active
+                    </div>
+
+                </div>
+
+
+                <div class="status-item">
+
+                    <div class="status-dot"></div>
+
+                    <span>
+                        Teacher Management
+                    </span>
+
+                    <div class="status-online">
+                        Active
+                    </div>
+
+                </div>
+
+
+                <div class="status-item">
+
+                    <div class="status-dot"></div>
+
+                    <span>
+                        Attendance System
+                    </span>
+
+                    <div class="status-online">
+                        Active
+                    </div>
+
+                </div>
+
+
+                <div class="status-item">
+
+                    <div class="status-dot"></div>
+
+                    <span>
+                        Fee Management
+                    </span>
+
+                    <div class="status-online">
+                        Active
+                    </div>
+
+                </div>
+
+
+                <div class="status-item">
+
+                    <div class="status-dot"></div>
+
+                    <span>
+                        Result Management
+                    </span>
+
+                    <div class="status-online">
+                        Active
+                    </div>
+
+                </div>
+
+
+                <div class="mt-4 p-3 rounded-3 bg-light">
+
+                    <small class="text-muted">
+                        <i class="bi bi-shield-check text-success"></i>
+
+                        All major ERP modules are ready to use.
+                    </small>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================
+         COLLEGE MODULES
+    ========================= -->
+
+    <div class="section-heading">
+        College Management Modules
+    </div>
+
+
+    <div class="row g-4 mb-4">
+
+
+        <!-- Students -->
+
+        <div class="col-md-6 col-xl-3">
+
+            <div class="module-card">
+
+                <div class="module-icon bg-primary-subtle text-primary">
+                    <i class="bi bi-people-fill"></i>
+                </div>
+
+                <h5>
+                    Students
+                </h5>
+
+                <p>
+                    Manage student profiles, roll numbers,
+                    emails and student records.
+                </p>
+
+                <a href="/students/" class="btn btn-outline-primary module-btn">
+                    Open Module
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- Teachers -->
+
+        <div class="col-md-6 col-xl-3">
+
+            <div class="module-card">
+
+                <div class="module-icon bg-success-subtle text-success">
+                    <i class="bi bi-person-workspace"></i>
+                </div>
+
+                <h5>
+                    Teachers
+                </h5>
+
+                <p>
+                    Manage teacher details and
+                    professional information.
+                </p>
+
+                <a href="/teachers/" class="btn btn-outline-success module-btn">
+                    Open Module
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- Departments -->
+
+        <div class="col-md-6 col-xl-3">
+
+            <div class="module-card">
+
+                <div class="module-icon bg-purple-subtle text-purple" style="background:#f0e8ff;color:#6f42c1;">
+
+                    <i class="bi bi-building"></i>
+
+                </div>
+
+                <h5>
+                    Departments
+                </h5>
+
+                <p>
+                    Organize college departments
+                    and academic information.
+                </p>
+
+                <a href="/departments/" class="btn module-btn" style="border:1px solid #6f42c1;color:#6f42c1;">
+
+                    Open Module
+
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- Courses -->
+
+        <div class="col-md-6 col-xl-3">
+
+            <div class="module-card">
+
+                <div class="module-icon bg-warning-subtle text-warning">
+                    <i class="bi bi-book-fill"></i>
+                </div>
+
+                <h5>
+                    Courses
+                </h5>
+
+                <p>
+                    Manage courses, duration and
+                    course information.
+                </p>
+
+                <a href="/courses/" class="btn btn-outline-warning module-btn">
+                    Open Module
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- Attendance -->
+
+        <div class="col-md-6 col-xl-4">
+
+            <div class="module-card">
+
+                <div class="module-icon bg-info-subtle text-info">
+                    <i class="bi bi-calendar-check-fill"></i>
+                </div>
+
+                <h5>
+                    Attendance
+                </h5>
+
+                <p>
+                    Record and monitor student
+                    attendance reports.
+                </p>
+
+                <a href="/attendance/" class="btn btn-outline-info module-btn">
+                    Open Module
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- Fees -->
+
+        <div class="col-md-6 col-xl-4">
+
+            <div class="module-card">
+
+                <div class="module-icon bg-danger-subtle text-danger">
+                    <i class="bi bi-cash-coin"></i>
+                </div>
+
+                <h5>
+                    Fees
+                </h5>
+
+                <p>
+                    Manage fee records and
+                    student payments.
+                </p>
+
+                <a href="/fees/" class="btn btn-outline-danger module-btn">
+                    Open Module
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- Results -->
+
+        <div class="col-md-6 col-xl-4">
+
+            <div class="module-card">
+
+                <div class="module-icon bg-dark-subtle text-dark">
+                    <i class="bi bi-bar-chart-fill"></i>
+                </div>
+
+                <h5>
+                    Results
+                </h5>
+
+                <p>
+                    Manage marks, grades and
+                    student examination results.
+                </p>
+
+                <a href="/results/" class="btn btn-outline-dark module-btn">
+                    Open Module
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================
+         BOTTOM INFO
+    ========================= -->
+
+    <div class="row">
+
+        <div class="col-12">
+
+            <div class="content-card text-center">
+
+                <i class="bi bi-mortarboard-fill text-primary" style="font-size:35px;"></i>
+
+                <h4 class="mt-3 fw-bold">
+                    Smart College ERP
+                </h4>
+
+                <p class="text-muted mb-2">
+                    A complete college management system
+                    for students, teachers and administration.
+                </p>
+
+                <small class="text-muted">
+                    Developed by <strong>Jyoti Singh</strong> • 2026
+                </small>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+</div>
+
+{% endblock %}
+<!-- =====================================================
+     SMART COLLEGE ERP CHATBOT
+===================================================== -->
+
+<style>
+    /* =========================
+       FLOATING CHAT BUTTON
+    ========================= */
+
+    .chatbot-button {
+        position: fixed;
+        right: 25px;
+        bottom: 25px;
+
+        width: 62px;
+        height: 62px;
+
+        border: none;
+        border-radius: 50%;
+
+        background: linear-gradient(135deg,
+                #0d6efd,
+                #6610f2);
+
+        color: white;
+        font-size: 27px;
+
+        box-shadow:
+            0 8px 25px rgba(0, 0, 0, 0.25);
+
+        cursor: pointer;
+        z-index: 9999;
+
+        transition: 0.3s;
+    }
+
+
+    .chatbot-button:hover {
+        transform: scale(1.08);
+    }
+
+
+    /* =========================
+       CHAT WINDOW
+    ========================= */
+
+    .chatbot-window {
+        position: fixed;
+
+        right: 25px;
+        bottom: 100px;
+
+        width: 360px;
+        max-width: calc(100vw - 30px);
+        height: 500px;
+
+        background: white;
+
+        border-radius: 20px;
+
+        box-shadow:
+            0 10px 40px rgba(0, 0, 0, 0.20);
+
+        overflow: hidden;
+
+        display: none;
+        flex-direction: column;
+
+        z-index: 9998;
+    }
+
+
+    .chatbot-window.active {
+        display: flex;
+    }
+
+
+    /* =========================
+       CHAT HEADER
+    ========================= */
+
+    .chat-header {
+        background: linear-gradient(135deg,
+                #0d6efd,
+                #6610f2);
+
+        color: white;
+
+        padding: 17px;
+
+        display: flex;
+
+        align-items: center;
+
+        justify-content: space-between;
+    }
+
+
+    .chat-title {
+        display: flex;
+
+        align-items: center;
+
+        gap: 10px;
+    }
+
+
+    .bot-avatar {
+        width: 40px;
+        height: 40px;
+
+        border-radius: 50%;
+
+        background: white;
+
+        color: #0d6efd;
+
+        display: flex;
+
+        align-items: center;
+
+        justify-content: center;
+
+        font-size: 21px;
+    }
+
+
+    .chat-title strong {
+        display: block;
+
+        font-size: 15px;
+    }
+
+
+    .chat-title small {
+        opacity: 0.85;
+
+        font-size: 11px;
+    }
+
+
+    .chat-close {
+        background: transparent;
+
+        border: none;
+
+        color: white;
+
+        font-size: 21px;
+
+        cursor: pointer;
+    }
+
+
+    /* =========================
+       CHAT BODY
+    ========================= */
+
+    .chat-body {
+        flex: 1;
+
+        padding: 15px;
+
+        overflow-y: auto;
+
+        background: #f7f8fc;
+    }
+
+
+    .message {
+        margin-bottom: 12px;
+
+        display: flex;
+    }
+
+
+    .bot-message {
+        justify-content: flex-start;
+    }
+
+
+    .user-message {
+        justify-content: flex-end;
+    }
+
+
+    .message-bubble {
+        max-width: 82%;
+
+        padding: 10px 13px;
+
+        border-radius: 14px;
+
+        font-size: 13px;
+
+        line-height: 1.5;
+    }
+
+
+    .bot-message .message-bubble {
+        background: white;
+
+        color: #212529;
+
+        border-top-left-radius: 4px;
+
+        box-shadow:
+            0 2px 8px rgba(0, 0, 0, 0.06);
+    }
+
+
+    .user-message .message-bubble {
+        background: #0d6efd;
+
+        color: white;
+
+        border-top-right-radius: 4px;
+    }
+
+
+    /* =========================
+       QUICK QUESTIONS
+    ========================= */
+
+    .quick-questions {
+        padding: 10px 12px;
+
+        background: white;
+
+        border-top: 1px solid #eee;
+    }
+
+
+    .quick-question {
+        border: 1px solid #dee2e6;
+
+        background: white;
+
+        border-radius: 20px;
+
+        padding: 6px 10px;
+
+        font-size: 11px;
+
+        margin: 3px;
+
+        cursor: pointer;
+
+        transition: 0.2s;
+    }
+
+
+    .quick-question:hover {
+        background: #eef4ff;
+
+        border-color: #0d6efd;
+
+        color: #0d6efd;
+    }
+
+
+    /* =========================
+       INPUT AREA
+    ========================= */
+
+    .chat-input-area {
+        display: flex;
+
+        padding: 12px;
+
+        background: white;
+
+        border-top: 1px solid #eee;
+
+        gap: 8px;
+    }
+
+
+    .chat-input {
+        flex: 1;
+
+        border: 1px solid #dee2e6;
+
+        border-radius: 20px;
+
+        padding: 9px 14px;
+
+        outline: none;
+
+        font-size: 13px;
+    }
+
+
+    .chat-input:focus {
+        border-color: #0d6efd;
+
+        box-shadow:
+            0 0 0 2px rgba(13, 110, 253, 0.1);
+    }
+
+
+    .chat-send {
+        width: 40px;
+        height: 40px;
+
+        border: none;
+
+        border-radius: 50%;
+
+        background: #0d6efd;
+
+        color: white;
+
+        cursor: pointer;
+
+        transition: 0.2s;
+    }
+
+
+    .chat-send:hover {
+        transform: scale(1.05);
+    }
+
+
+    /* =========================
+       MOBILE
+    ========================= */
+
+    @media (max-width: 500px) {
+
+        .chatbot-window {
+            right: 15px;
+
+            bottom: 90px;
+
+            width: calc(100vw - 30px);
+
+            height: 480px;
+        }
+
+
+        .chatbot-button {
+            right: 18px;
+
+            bottom: 18px;
+        }
+
+    }
+</style>
+
+
+<!-- =====================================================
+     CHAT BUTTON
+===================================================== -->
+
+<button type="button" class="chatbot-button" onclick="toggleChat()" title="Smart ERP Assistant">
+
+    <i class="bi bi-chat-dots-fill"></i>
+
+</button>
+
+
+<!-- =====================================================
+     CHAT WINDOW
+===================================================== -->
+
+<div class="chatbot-window" id="chatbotWindow">
+
+
+    <!-- HEADER -->
+
+    <div class="chat-header">
+
+        <div class="chat-title">
+
+            <div class="bot-avatar">
+                🤖
+            </div>
+
+            <div>
+
+                <strong>
+                    Smart ERP Assistant
+                </strong>
+
+                <small>
+                    Online • College Help
+                </small>
+
+            </div>
+
+        </div>
+
+
+        <button type="button" class="chat-close" onclick="toggleChat()">
+
+            <i class="bi bi-x-lg"></i>
+
+        </button>
+
+    </div>
+
+
+    <!-- CHAT BODY -->
+
+    <div class="chat-body" id="chatBody">
+
+        <div class="message bot-message">
+
+            <div class="message-bubble">
+
+                Hello Jyoti! 👋
+
+                <br><br>
+
+                I'm your
+                <strong>
+                    Smart College ERP Assistant
+                </strong>.
+
+                <br><br>
+
+                You can ask me about:
+
+                <br>
+
+                👨‍🎓 Students
+
+                <br>
+
+                👨‍🏫 Teachers
+
+                <br>
+
+                📚 Courses
+
+                <br>
+
+                🏢 Departments
+
+                <br>
+
+                📅 Attendance
+
+                <br>
+
+                💰 Fees
+
+                <br>
+
+                📊 Results
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- QUICK QUESTIONS -->
+
+    <div class="quick-questions">
+
+        <button type="button" class="quick-question" onclick="askQuestion('How many students are there?')">
+            👨‍🎓 Students
+        </button>
+
+
+        <button type="button" class="quick-question" onclick="askQuestion('How is attendance?')">
+            📅 Attendance
+        </button>
+
+
+        <button type="button" class="quick-question" onclick="askQuestion('What is the fee summary?')">
+            💰 Fees
+        </button>
+
+
+        <button type="button" class="quick-question" onclick="askQuestion('How are the results?')">
+            📊 Results
+        </button>
+
+    </div>
+
+
+    <!-- INPUT -->
+
+    <div class="chat-input-area">
+
+        <input type="text" id="chatInput" class="chat-input" placeholder="Ask something..." autocomplete="off"
+            onkeydown="handleChatKey(event)">
+
+
+        <button type="button" class="chat-send" onclick="sendMessage()">
+
+            <i class="bi bi-send-fill"></i>
+
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     CHATBOT JAVASCRIPT
+===================================================== -->
+
+<script>
+
+    /* =========================
+       OPEN / CLOSE CHAT
+    ========================= */
+
+    function toggleChat() {
+
+        const chat =
+            document.getElementById("chatbotWindow");
+
+        chat.classList.toggle("active");
+
+        if (chat.classList.contains("active")) {
+
+            setTimeout(function () {
+
+                document
+                    .getElementById("chatInput")
+                    .focus();
+
+            }, 100);
+
+        }
+
+    }
+
+
+    /* =========================
+       ENTER KEY
+    ========================= */
+
+    function handleChatKey(event) {
+
+        if (event.key === "Enter") {
+
+            event.preventDefault();
+
+            sendMessage();
+
+        }
+
+    }
+
+
+    /* =========================
+       QUICK QUESTION
+    ========================= */
+
+    function askQuestion(question) {
+
+        const input =
+            document.getElementById("chatInput");
+
+        input.value = question;
+
+        sendMessage();
+
+    }
+
+
+    /* =========================
+       SEND MESSAGE
+    ========================= */
+
+    function sendMessage() {
+
+        const input =
+            document.getElementById("chatInput");
+
+        const message =
+            input.value.trim();
+
+
+        if (message === "") {
+
+            return;
+
+        }
+
+
+        addMessage(
+            message,
+            "user"
+        );
+
+
+        input.value = "";
+
+
+        setTimeout(function () {
+
+            const reply =
+                getBotResponse(message);
+
+            addMessage(
+                reply,
+                "bot"
+            );
+
+        }, 400);
+
+    }
+
+
+    /* =========================
+       ADD MESSAGE
+    ========================= */
+
+    function addMessage(
+        message,
+        sender
+    ) {
+
+        const chatBody =
+            document.getElementById("chatBody");
+
+
+        const messageDiv =
+            document.createElement("div");
+
+
+        if (sender === "user") {
+
+            messageDiv.className =
+                "message user-message";
+
+        } else {
+
+            messageDiv.className =
+                "message bot-message";
+
+        }
+
+
+        const bubble =
+            document.createElement("div");
+
+
+        bubble.className =
+            "message-bubble";
+
+
+        bubble.innerHTML =
+            message;
+
+
+        messageDiv.appendChild(
+            bubble
+        );
+
+
+        chatBody.appendChild(
+            messageDiv
+        );
+
+
+        chatBody.scrollTop =
+            chatBody.scrollHeight;
+
+    }
+
+
+    /* =========================
+       BOT RESPONSE
+    ========================= */
+
+    function getBotResponse(message) {
+
+        const text =
+            message.toLowerCase();
+
+
+        /* =====================
+           STUDENTS
+        ===================== */
+
+        if (
+            text.includes("student") ||
+            text.includes("students")
+        ) {
+
+            return `
+                👨‍🎓 <strong>Student Summary</strong>
+
+                <br><br>
+
+                Total Students:
+                <strong>{{ student_count }}</strong>
+
+                <br><br>
+
+                <a
+                    href="/students/"
+                    style="text-decoration:none;"
+                >
+                    Open Student Management →
+                </a>
+            `;
+
+        }
+
+
+        /* =====================
+           TEACHERS
+        ===================== */
+
+        if (
+            text.includes("teacher") ||
+            text.includes("teachers")
+        ) {
+
+            return `
+                👨‍🏫 <strong>Teacher Summary</strong>
+
+                <br><br>
+
+                Total Teachers:
+                <strong>{{ teacher_count }}</strong>
+
+                <br><br>
+
+                <a
+                    href="/teachers/"
+                    style="text-decoration:none;"
+                >
+                    Open Teacher Management →
+                </a>
+            `;
+
+        }
+
+
+        /* =====================
+           ATTENDANCE
+        ===================== */
+
+        if (
+            text.includes("attendance") ||
+            text.includes("present") ||
+            text.includes("absent")
+        ) {
+
+            return `
+                📅 <strong>Attendance Summary</strong>
+
+                <br><br>
+
+                Overall Attendance:
+                <strong>
+                    {{ attendance_percentage }}%
+                </strong>
+
+                <br><br>
+
+                ✅ Present:
+                <strong>
+                    {{ present_count }}
+                </strong>
+
+                <br>
+
+                ❌ Absent:
+                <strong>
+                    {{ absent_count }}
+                </strong>
+
+                <br><br>
+
+                <a
+                    href="/attendance/"
+                    style="text-decoration:none;"
+                >
+                    Open Attendance →
+                </a>
+            `;
+
+        }
+
+
+        /* =====================
+           FEES
+        ===================== */
+
+        if (
+            text.includes("fee") ||
+            text.includes("fees") ||
+            text.includes("payment") ||
+            text.includes("paid") ||
+            text.includes("due")
+        ) {
+
+            return `
+                💰 <strong>Fee Summary</strong>
+
+                <br><br>
+
+                Total Fees:
+                <strong>
+                    ₹{{ total_fees }}
+                </strong>
+
+                <br>
+
+                Paid:
+                <strong>
+                    ₹{{ total_paid }}
+                </strong>
+
+                <br>
+
+                Due:
+                <strong>
+                    ₹{{ total_due }}
+                </strong>
+
+                <br><br>
+
+                <a
+                    href="/fees/"
+                    style="text-decoration:none;"
+                >
+                    Open Fee Management →
+                </a>
+            `;
+
+        }
+
+
+        /* =====================
+           RESULTS
+        ===================== */
+
+        if (
+            text.includes("result") ||
+            text.includes("results") ||
+            text.includes("marks") ||
+            text.includes("grade") ||
+            text.includes("pass") ||
+            text.includes("fail")
+        ) {
+
+            return `
+                📊 <strong>Result Summary</strong>
+
+                <br><br>
+
+                Total Results:
+                <strong>
+                    {{ total_results }}
+                </strong>
+
+                <br>
+
+                Passed:
+                <strong>
+                    {{ passed_results }}
+                </strong>
+
+                <br>
+
+                Failed:
+                <strong>
+                    {{ failed_results }}
+                </strong>
+
+                <br>
+
+                Pass Percentage:
+                <strong>
+                    {{ pass_percentage }}%
+                </strong>
+
+                <br><br>
+
+                <a
+                    href="/results/"
+                    style="text-decoration:none;"
+                >
+                    Open Results →
+                </a>
+            `;
+
+        }
+
+
+        /* =====================
+           COURSES
+        ===================== */
+
+        if (
+            text.includes("course") ||
+            text.includes("courses")
+        ) {
+
+            return `
+                📚 <strong>Course Summary</strong>
+
+                <br><br>
+
+                Total Courses:
+                <strong>
+                    {{ course_count }}
+                </strong>
+
+                <br><br>
+
+                <a
+                    href="/courses/"
+                    style="text-decoration:none;"
+                >
+                    Open Courses →
+                </a>
+            `;
+
+        }
+
+
+        /* =====================
+           DEPARTMENTS
+        ===================== */
+
+        if (
+            text.includes("department") ||
+            text.includes("departments")
+        ) {
+
+            return `
+                🏢 <strong>Department Summary</strong>
+
+                <br><br>
+
+                Total Departments:
+                <strong>
+                    {{ department_count }}
+                </strong>
+
+                <br><br>
+
+                <a
+                    href="/departments/"
+                    style="text-decoration:none;"
+                >
+                    Open Departments →
+                </a>
+            `;
+
+        }
+
+
+        /* =====================
+           GREETING
+        ===================== */
+
+        if (
+            text.includes("hello") ||
+            text.includes("hi") ||
+            text.includes("hey") ||
+            text.includes("namaste")
+        ) {
+
+            return `
+                Hello Jyoti! 👋
+
+                <br><br>
+
+                I'm ready to help you.
+
+                <br><br>
+
+                You can ask me about:
+
+                <br>
+                👨‍🎓 Students
+
+                <br>
+                👨‍🏫 Teachers
+
+                <br>
+                📚 Courses
+
+                <br>
+                🏢 Departments
+
+                <br>
+                📅 Attendance
+
+                <br>
+                💰 Fees
+
+                <br>
+                📊 Results
+            `;
+
+        }
+
+
+        /* =====================
+           HELP
+        ===================== */
+
+        if (
+            text.includes("help") ||
+            text.includes("what can you do")
+        ) {
+
+            return `
+                🤖 <strong>Smart ERP Assistant</strong>
+
+                <br><br>
+
+                I can provide information about:
+
+                <br><br>
+
+                👨‍🎓 Students
+
+                <br>
+                👨‍🏫 Teachers
+
+                <br>
+                📚 Courses
+
+                <br>
+                🏢 Departments
+
+                <br>
+                📅 Attendance
+
+                <br>
+                💰 Fees
+
+                <br>
+                📊 Results
+            `;
+
+        }
+
+
+        /* =====================
+           DEFAULT
+        ===================== */
+
+        return `
+            🤔 I didn't understand that.
+
+            <br><br>
+
+            Try asking:
+
+            <br><br>
+
+            • How many students are there?
+
+            <br>
+
+            • How is attendance?
+
+            <br>
+
+            • What is the fee summary?
+
+            <br>
+
+            • How are the results?
+
+            <br>
+
+            • How many teachers are there?
+
+            <br>
+
+            • How many courses are there?
+
+            <br>
+
+            • How many departments are there?
+        `;
+
+    }
+
+</script>

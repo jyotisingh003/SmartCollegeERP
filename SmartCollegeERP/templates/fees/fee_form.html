@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Fee Form</title>
+</head>
+
+<body>
+
+    <h1>Fee Form</h1>
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit">
+
+            Save Fee
+
+        </button>
+
+    </form>
+
+    <br>
+
+    <a href="{% url 'fee_list' %}">
+
+        Back to Fee List
+
+    </a>
+
+</body>
+
+</html>

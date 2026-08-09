@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Fees List</title>
+</head>
+
+<body>
+
+<h1>Fees List</h1>
+
+<a href="{% url 'add_fee' %}">
+    Add Fee
+</a>
+
+<table border="1">
+
+<tr>
+    <th>ID</th>
+    <th>Student</th>
+    <th>Amount</th>
+    <th>Status</th>
+    <th>Action</th>
+</tr>
+
+
+{% for fee in fees %}
+
+<tr>
+    <td>{{ fee.id }}</td>
+    <td>{{ fee.student }}</td>
+    <td>{{ fee.amount }}</td>
+    <td>{{ fee.status }}</td>
+
+    <td>
+        <a href="{% url 'edit_fee' fee.id %}">
+            Edit
+        </a>
+
+        |
+
+        <a href="{% url 'delete_fee' fee.id %}">
+            Delete
+        </a>
+    </td>
+</tr>
+
+{% empty %}
+
+<tr>
+    <td colspan="5">
+        No Fees Available
+    </td>
+</tr>
+
+{% endfor %}
+
+
+</table>
+
+
+</body>
+</html>

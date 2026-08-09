@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>Attendance Dashboard</h1>
+
+<ul>
+
+    <li>
+        <a href="{% url 'attendance_add' %}">
+            Add New Attendance
+        </a>
+    </li>
+
+    <li>
+        <a href="{% url 'attendance_list' %}">
+            View Attendance List
+        </a>
+    </li>
+
+</ul>
+
+{% endblock %}
