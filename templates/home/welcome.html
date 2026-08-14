@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Smart College ERP</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(145deg, #4f46e5, #7c3aed);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+        }
+
+        .welcome {
+            width: 100%;
+            max-width: 430px;
+            min-height: 100vh;
+            padding: 50px 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .logo {
+            width: 110px;
+            height: 110px;
+            background: rgba(255, 255, 255, 0.15);
+            border: 2px solid rgba(255, 255, 255, 0.4);
+            border-radius: 30px;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            font-size: 55px;
+            margin-bottom: 30px;
+
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+        }
+
+        h1 {
+            font-size: 32px;
+            margin-bottom: 15px;
+        }
+
+        .subtitle {
+            font-size: 16px;
+            line-height: 1.6;
+            opacity: 0.9;
+            margin-bottom: 45px;
+        }
+
+        .start-btn {
+            width: 100%;
+            padding: 17px;
+
+            border: none;
+            border-radius: 16px;
+
+            background: white;
+            color: #4f46e5;
+
+            font-size: 17px;
+            font-weight: bold;
+
+            cursor: pointer;
+            text-decoration: none;
+
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+
+            transition: 0.3s;
+        }
+
+        .start-btn:hover {
+            transform: translateY(-3px);
+
+            box-shadow:
+                0 15px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .features {
+            margin-top: 35px;
+
+            font-size: 13px;
+            opacity: 0.8;
+
+            line-height: 2;
+        }
+
+        .footer {
+            margin-top: 25px;
+            font-size: 12px;
+            opacity: 0.65;
+        }
+
+        @media (max-width: 480px) {
+
+            .welcome {
+                padding: 40px 25px;
+            }
+
+            h1 {
+                font-size: 28px;
+            }
+
+            .subtitle {
+                font-size: 15px;
+            }
+
+            .logo {
+                width: 95px;
+                height: 95px;
+                font-size: 48px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="welcome">
+
+        <!-- Logo -->
+        <div class="logo">
+            🎓
+        </div>
+
+        <!-- Title -->
+        <h1>
+            Smart College ERP
+        </h1>
+
+        <!-- Description -->
+        <p class="subtitle">
+            Manage students, teachers, attendance, fees,
+            results and more — all in one place.
+        </p>
+
+        <!-- Start Button -->
+        <a href="/dashboard/" class="start-btn">
+            Get Started →
+        </a>
+        <!-- Features -->
+        <div class="features">
+            🎓 Student Management
+            <br>
+
+            📚 Courses & Departments
+            <br>
+
+            📊 Attendance • Fees • Results
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            Smart College ERP © 2026
+            <br>
+            <strong>Developed by Jyoti Singh</strong>
+        </div>
+    </div>
+
+</body>
+
+</html>
