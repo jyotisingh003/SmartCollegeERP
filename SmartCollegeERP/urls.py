@@ -7,13 +7,24 @@ from . import views
 
 urlpatterns = [
 
-    # Admin
+    # =========================
+    # ADMIN
+    # =========================
+
     path("admin/", admin.site.urls),
 
-    # Home / Dashboard
+
+    # =========================
+    # DASHBOARD
+    # =========================
+
     path("", views.dashboard, name="dashboard"),
 
-    # Login
+
+    # =========================
+    # LOGIN
+    # =========================
+
     path(
         "login/",
         auth_views.LoginView.as_view(
@@ -22,20 +33,95 @@ urlpatterns = [
         name="login"
     ),
 
-    # Logout
+
+    # =========================
+    # LOGOUT
+    # =========================
+
     path(
         "logout/",
         auth_views.LogoutView.as_view(),
         name="logout"
     ),
 
-    # Apps
-    path("students/", include("students.urls")),
-    path("teachers/", include("teachers.urls")),
-    path("departments/", include("departments.urls")),
-    path("courses/", include("courses.urls")),
-    path("attendance/", include("attendance.urls")),
-    path("fees/", include("fees.urls")),
-    path("results/", include("results.urls")),
+
+    # =========================
+    # STUDENTS
+    # =========================
+
+    path(
+        "students/",
+        include("students.urls")
+    ),
+
+
+    # =========================
+    # TEACHERS
+    # =========================
+
+    path(
+        "teachers/",
+        include("teachers.urls")
+    ),
+
+
+    # =========================
+    # DEPARTMENTS
+    # =========================
+
+    path(
+        "departments/",
+        include("departments.urls")
+    ),
+
+
+    # =========================
+    # COURSES
+    # =========================
+
+    path(
+        "courses/",
+        include("courses.urls")
+    ),
+
+
+    # =========================
+    # ATTENDANCE
+    # =========================
+
+    path(
+        "attendance/",
+        include("attendance.urls")
+    ),
+
+
+    # =========================
+    # FEES
+    # =========================
+
+    path(
+        "fees/",
+        include("fees.urls")
+    ),
+
+
+    # =========================
+    # RESULTS
+    # =========================
+
+    path(
+        "results/",
+        include("results.urls")
+    ),
+
+
+    # =========================
+    # AI CHATBOT
+    # =========================
+
+    path(
+        "chatbot/",
+        include("chatbot.urls")
+    ),
 
 ]
