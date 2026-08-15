@@ -1,132 +1,41 @@
 from django.contrib import admin
 from django.urls import path, include
-from django.views.generic import TemplateView
+from django.contrib.auth import views as auth_views
+
+from . import views
 
 
 urlpatterns = [
 
-    # =========================
-    # ADMIN
-    # =========================
+    # Admin
+    path("admin/", admin.site.urls),
 
-    path(
-        "admin/",
-        admin.site.urls
-    ),
+    # Home / Dashboard
+    path("", views.dashboard, name="dashboard"),
 
-
-    # =========================
-    # WELCOME / HOME SCREEN
-    # =========================
-
-    path(
-        "",
-        TemplateView.as_view(
-            template_name="home/welcome.html"
-        ),
-        name="home"
-    ),
-
-
-    # =========================
-    # ERP DASHBOARD
-    # =========================
-
-    path(
-        "dashboard/",
-        TemplateView.as_view(
-            template_name="students/dashboard.html"
-        ),
-        name="dashboard"
-    ),
-
-
-    # =========================
-    # AUTHENTICATION
-    # =========================
-
+    # Login
     path(
         "login/",
-        include("django.contrib.auth.urls")
+        auth_views.LoginView.as_view(
+            template_name="registration/login.html"
+        ),
+        name="login"
     ),
 
-
-    # =========================
-    # STUDENTS
-    # =========================
-
+    # Logout
     path(
-        "students/",
-        include("students.urls")
+        "logout/",
+        auth_views.LogoutView.as_view(),
+        name="logout"
     ),
 
+    # Apps
+    path("students/", include("students.urls")),
+    path("teachers/", include("teachers.urls")),
+    path("departments/", include("departments.urls")),
+    path("courses/", include("courses.urls")),
+    path("attendance/", include("attendance.urls")),
+    path("fees/", include("fees.urls")),
+    path("results/", include("results.urls")),
 
-    # =========================
-    # TEACHERS
-    # =========================
-
-    path(
-        "teachers/",
-        include("teachers.urls")
-    ),
-
-
-    # =========================
-    # DEPARTMENTS
-    # =========================
-
-    path(
-        "departments/",
-        include("departments.urls")
-    ),
-
-
-    # =========================
-    # COURSES
-    # =========================
-
-    path(
-        "courses/",
-        include("courses.urls")
-    ),
-
-
-    # =========================
-    # ATTENDANCE
-    # =========================
-
-    path(
-        "attendance/",
-        include("attendance.urls")
-    ),
-
-
-    # =========================
-    # FEES
-    # =========================
-
-    path(
-        "fees/",
-        include("fees.urls")
-    ),
-
-
-    # =========================
-    # RESULTS
-    # =========================
-
-    path(
-        "results/",
-        include("results.urls")
-    ),
-
-
-    # =========================
-    # AI CHATBOT
-    # =========================
-
-    path(
-        "chatbot/",
-        include("chatbot.urls")
-    ),
 ]

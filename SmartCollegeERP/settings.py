@@ -85,8 +85,13 @@ ROOT_URLCONF = 'SmartCollegeERP.urls'
 TEMPLATES = [
     {
         "BACKEND": "django.template.backends.django.DjangoTemplates",
-        "DIRS": [BASE_DIR / "templates"],
+
+        "DIRS": [
+            BASE_DIR / "templates",
+        ],
+
         "APP_DIRS": True,
+
         "OPTIONS": {
             "context_processors": [
                 "django.template.context_processors.request",
@@ -96,7 +101,6 @@ TEMPLATES = [
         },
     },
 ]
-
 # =========================================================
 # WSGI
 # =========================================================
